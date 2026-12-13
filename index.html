@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package Tracking Demo</title>
+<style>
+:root{--navy:#183b66;--blue:#2873b9;--ink:#1d2939;--muted:#667085;--line:#e5eaf0;--bg:#f4f7fb;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:4px solid var(--navy);padding:18px 22px}.head,main{max-width:920px;margin:auto}
+.head{display:flex;align-items:center;gap:13px}.mark{background:var(--navy);color:white;border-radius:5px;padding:8px 11px;font-size:21px;font-weight:bold;font-style:italic}
+.brand{font-weight:bold;color:var(--navy);font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:normal;margin-top:4px}
+main{padding:25px 16px}.notice{background:#fff8e8;border:1px solid #f2d69b;color:#765514;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:16px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:17px;overflow:hidden;box-shadow:0 4px 18px #1b35500b}
+.section,.hero{padding:23px 25px}.section{border-top:1px solid var(--line)}h1{color:var(--navy);font-size:26px;margin:8px 0}.eyebrow,label{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase;letter-spacing:.04em}
+.delivery{margin-top:18px;padding:17px;background:#f0f7ff;border-left:4px solid var(--blue);border-radius:7px}.delivery strong{display:block;color:var(--navy);font-size:22px;margin-top:7px}
+.status{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:25px;background:#e9f7ef;color:var(--green);font-size:13px;font-weight:bold}
+h2{font-size:17px;color:var(--navy);margin:0 0 15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;margin-bottom:6px}.field div{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+a{color:var(--blue)}.btn{display:inline-block;border:0;border-radius:6px;padding:11px 15px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:bold;cursor:pointer}.btn.secondary{background:#edf2f7;color:var(--navy)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.edit{background:#f8fafc}.edit p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:-6px}
+input,select{width:100%;padding:11px;border:1px solid #cfd8e3;border-radius:6px;font:14px Arial;background:white;color:var(--ink)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formgrid .wide{grid-column:1/-1}
+.timeline{margin-left:6px}.event{padding:0 0 21px 24px;border-left:2px solid #dce5ee;position:relative}.event:last-child{border-color:transparent;padding-bottom:0}.event:before{content:"";position:absolute;left:-7px;top:0;width:10px;height:10px;background:white;border:2px solid #9aaabd;border-radius:50%}.event.current:before{background:var(--blue);border-color:var(--blue)}.event strong{font-size:14px}.event small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:11px}
+@media(max-width:600px){.grid,.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.hero,.section{padding:20px}h1{font-size:23px}}
+</style></head>
+<body>
+<header><div class="head"><div class="mark">US</div><div class="brand">Shipment Tracking<small>Independent package tracking demonstration</small></div></div></header>
+<main>
+<div class="notice"><b>Demonstration page:</b> This is not operated by or affiliated with USPS. Sample details are not proof of a real shipment. Use the official USPS website for verified tracking updates.</div>
+
+<section class="card">
+<div class="hero">
+<div class="eyebrow">Shipment overview</div><h1>Expected delivery</h1><div style="color:var(--muted);font-size:14px">Your package tracking summary</div>
+<div class="delivery"><label>Expected delivery date</label><strong id="showDate">Not set</strong></div>
+<div class="status" id="showStatus">Sample status</div>
+</div>
+<div class="section"><h2>Tracking information</h2>
+<div class="grid">
+<div class="field"><label>Tracking number</label><div><a id="showTracking" href="https://tools.usps.com/go/TrackConfirmAction" target="_blank" rel="noopener">Not set</a></div></div>
+<div class="field"><label>Carrier</label><div>USPS (official tracking link)</div></div>
+<div class="field"><label>Delivery reference</label><div id="showRef">Not set</div></div>
+<div class="field"><label>Last updated</label><div id="showUpdated">Not set</div></div>
+<div class="field"><label>From</label><div id="showFrom">Not set</div></div>
+<div class="field"><label>To</label><div id="showTo">Not set</div></div>
+</div>
+<div class="actions"><a class="btn" id="officialLink" href="https://tools.usps.com/go/TrackConfirmAction" target="_blank" rel="noopener">Check official USPS tracking ↗</a>
+<button class="btn secondary" type="button" onclick="copyTracking()">Copy tracking number</button></div>
+</div></section>
+
+<section class="card"><div class="section"><h2>Shipment progress</h2><div class="timeline">
+<div class="event current"><strong id="timelineStatus">Sample status</strong><small id="timelineNote">Demonstration status only. Confirm real scans with the carrier.</small></div>
+<div class="event"><strong>Shipment accepted</strong><small>Enter verified acceptance details in your records.</small></div>
+</div></div></section>
+
+<section class="card edit"><div class="section">
+<h2>Edit demonstration details</h2>
+<p>Change the fields below and select Update page. These changes are saved only in this browser on this device; they do not automatically update a copy already opened by someone else.</p>
+<div class="formgrid">
+<div><label for="tracking">Tracking number</label><input id="tracking" value="9400100000000000000000"></div>
+<div><label for="ref">Delivery reference</label><input id="ref" value="DEMO-141226"></div>
+<div><label for="date">Expected delivery date</label><input id="date" type="date" value="2026-12-14"></div>
+<div><label for="status">Shipment status</label><select id="status"><option>In Transit — sample</option><option>Arrived at Facility — sample</option><option>Out for Delivery — sample</option><option>Delivered — sample</option><option>Shipment Accepted — sample</option></select></div>
+<div><label for="from">From</label><input id="from" placeholder="e.g. Sender city, state"></div>
+<div><label for="to">To</label><input id="to" placeholder="e.g. Destination city, state"></div>
+<div class="wide actions"><button class="btn" type="button" onclick="updatePage()">Update page</button><button class="btn secondary" type="button" onclick="resetDemo()">Reset sample details</button></div>
+</div></div></section>
+</main><footer>Independent demonstration only · Verify actual shipment information with the carrier.</footer>
+<script>
+const $ = id => document.getElementById(id);
+function dateLabel(v){if(!v)return "Not set";const d=new Date(v+"T12:00:00");return d.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});}
+function updatePage(){
+ const tracking=$("tracking").value.trim(), ref=$("ref").value.trim(), date=$("date").value, status=$("status").value, from=$("from").value.trim(), to=$("to").value.trim();
+ $("showDate").textContent=dateLabel(date);$("showStatus").textContent=status;$("timelineStatus").textContent=status;
+ $("showTracking").textContent=tracking||"Not set";$("showRef").textContent=ref||"Not set";$("showFrom").textContent=from||"Not set";$("showTo").textContent=to||"Not set";
+ $("showUpdated").textContent=new Date().toLocaleString();
+ const url="https://tools.usps.com/go/TrackConfirmAction?tLabels="+encodeURIComponent(tracking.replace(/\s/g,""));
+ $("showTracking").href=url;$("officialLink").href=url;
+ const data={tracking,ref,date,status,from,to};
+ try{localStorage.setItem("trackingDemoData",JSON.stringify(data));}catch(e){}
+}
+function copyTracking(){const t=$("tracking").value.trim();if(!t)return; if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert("Copied."));}else{alert("Tracking number: "+t);}}
+function resetDemo(){localStorage.removeItem("trackingDemoData");$("tracking").value="9400100000000000000000";$("ref").value="DEMO-141226";$("date").value="2026-12-14";$("status").selectedIndex=0;$("from").value="";$("to").value="";updatePage();}
+try{const d=JSON.parse(localStorage.getItem("trackingDemoData")||"null");if(d){$("tracking").value=d.tracking||"";$("ref").value=d.ref||"";$("date").value=d.date||"";$("status").value=d.status||$("status").options[0].value;$("from").value=d.from||"";$("to").value=d.to||"";}}catch(e){}
+updatePage();
+</script></body></html>
